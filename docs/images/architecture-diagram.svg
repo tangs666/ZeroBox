@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1526"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="480" rx="20" fill="url(#archBg)" stroke="#1E2F50" stroke-width="1.5"/>
+
+  <text x="600" y="42" text-anchor="middle" fill="#F1F5F9" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="21" font-weight="700">ZeroBox 内核级安全隔离边界架构 / OS-Level Isolation Boundary</text>
+  <text x="600" y="65" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13">沙盒内随便安装软件、测未知文件、无痕浏览 — 内核硬隔离墙彻底保护宿主机数据与隐私</text>
+
+  <!-- LEFT ZONE: PROTECTED HOST OS -->
+  <rect x="44" y="96" width="440" height="346" rx="16" fill="#10192B" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.8"/>
+  <rect x="64" y="114" width="176" height="26" rx="6" fill="#10B981" fill-opacity="0.18"/>
+  <text x="152" y="131" text-anchor="middle" fill="#10B981" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="700">宿主机真实系统 (受保护)</text>
+
+  <rect x="64" y="156" width="400" height="60" rx="10" fill="#0B111F" stroke="#243554"/>
+  <text x="80" y="180" fill="#F1F5F9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700">真实个人隐私数据（内核禁止读取）</text>
+  <text x="80" y="201" fill="#94A3B8" font-family="Microsoft YaHei, sans-serif" font-size="11.5">Windows 桌面 / 文档 / 下载 / D 盘 / 浏览器密码 · 手机相册 / 联系人</text>
+
+  <rect x="64" y="230" width="400" height="60" rx="10" fill="#0B111F" stroke="#243554"/>
+  <text x="80" y="254" fill="#F1F5F9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700">真实操作系统与注册表（毫发无伤）</text>
+  <text x="80" y="275" fill="#94A3B8" font-family="Microsoft YaHei, sans-serif" font-size="11.5">C:\Windows · HKLM/HKCU 注册表 · Android User #0 主系统空间</text>
+
+  <rect x="64" y="304" width="400" height="60" rx="10" fill="#0B111F" stroke="#243554"/>
+  <text x="80" y="328" fill="#F1F5F9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700">AES-256 加密保险箱（落盘全程密文）</text>
+  <text x="80" y="349" fill="#F59E0B" font-family="Microsoft YaHei, sans-serif" font-size="11.5">PBKDF2 密钥派生 + 认证加密 · 可独立开关「阅后即焚」3-Pass 粉碎</text>
+
+  <text x="264" y="408" text-anchor="middle" fill="#10B981" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">零污染 · 零偷读 · 零后台残留</text>
+
+  <!-- CENTER: KERNEL ISOLATION WALL -->
+  <rect x="524" y="96" width="152" height="346" rx="16" fill="#0A1322" stroke="url(#wallGrad)" stroke-width="2.5"/>
+  <text x="600" y="132" text-anchor="middle" fill="#00E5FF" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="800">内核隔离墙</text>
+  <text x="600" y="152" text-anchor="middle" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="10.5">HARD BOUNDARY</text>
+
+  <rect x="538" y="170" width="124" height="38" rx="8" fill="#152238" stroke="#00E5FF" stroke-opacity="0.5"/>
+  <text x="600" y="193" text-anchor="middle" fill="#7DF9FF" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">ClosedFilePath</text>
+
+  <rect x="538" y="218" width="124" height="38" rx="8" fill="#152238" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="600" y="241" text-anchor="middle" fill="#34D399" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">SELinux User #10</text>
+
+  <rect x="538" y="266" width="124" height="38" rx="8" fill="#152238" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="600" y="289" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">Air-Gap VPN/SID</text>
+
+  <rect x="538" y="314" width="124" height="38" rx="8" fill="#152238" stroke="#8B5CF6" stroke-opacity="0.5"/>
+  <text x="600" y="337" text-anchor="middle" fill="#C4B5FD" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">Clipboard Guard</text>
+
+  <rect x="538" y="362" width="124" height="38" rx="8" fill="#152238" stroke="#EF4444" stroke-opacity="0.5"/>
+  <text x="600" y="385" text-anchor="middle" fill="#F87171" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">Anti-Capture</text>
+
+  <text x="600" y="425" text-anchor="middle" fill="#94A3B8" font-family="Microsoft YaHei, sans-serif" font-size="11">全部支持独立开关</text>
+
+  <!-- RIGHT ZONE: ISOLATED SANDBOX PLAYGROUND -->
+  <rect x="716" y="96" width="440" height="346" rx="16" fill="#10192B" stroke="#00E5FF" stroke-opacity="0.7" stroke-width="1.8"/>
+  <rect x="736" y="114" width="212" height="26" rx="6" fill="#00E5FF" fill-opacity="0.18"/>
+  <text x="842" y="131" text-anchor="middle" fill="#00E5FF" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="700">ZeroBox 隔离沙盒游乐场 (随便造)</text>
+
+  <rect x="736" y="156" width="400" height="60" rx="10" fill="#0B111F" stroke="#243554"/>
+  <text x="752" y="180" fill="#F1F5F9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700">任意安装 .exe / .msi / .apk 软件包</text>
+  <text x="752" y="201" fill="#94A3B8" font-family="Microsoft YaHei, sans-serif" font-size="11.5">Windows 重定向至 D:\ZeroBox\Sandboxes · 安卓装进独立工作资料</text>
+
+  <rect x="736" y="230" width="400" height="60" rx="10" fill="#0B111F" stroke="#243554"/>
+  <text x="752" y="254" fill="#F1F5F9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700">独立隔离浏览器 / 文件管理器 / 终端</text>
+  <text x="752" y="275" fill="#94A3B8" font-family="Microsoft YaHei, sans-serif" font-size="11.5">虚拟配置目录 C:\ZeroBox_BrowserProfile · 青色边框 / 蓝色公文包标识</text>
+
+  <rect x="736" y="304" width="400" height="60" rx="10" fill="#0B111F" stroke="#243554"/>
+  <text x="752" y="328" fill="#F1F5F9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700">随时一键冻结 · 一键核爆彻底销毁</text>
+  <text x="752" y="349" fill="#EF4444" font-family="Microsoft YaHei, sans-serif" font-size="11.5">delete_sandbox_silent / dpm.wipeData(0) — 3 秒彻底清场恢复洁净</text>
+
+  <text x="936" y="408" text-anchor="middle" fill="#00E5FF" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">支持「一键验证真隔离」实时实测</text>
+
+  <!-- Blocked crossing indicators -->
+  <line x1="484" y1="190" x2="524" y2="190" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <line x1="676" y1="190" x2="716" y2="190" stroke="#00E5FF" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <line x1="484" y1="334" x2="524" y2="334" stroke="#10B981" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <line x1="676" y1="334" x2="716" y2="334" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="4 4"/>
+</svg>

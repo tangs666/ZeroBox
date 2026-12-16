@@ -1,0 +1,23 @@
+# Build outputs & local binaries (published via GitHub Releases instead of bloating git history)
+dist/
+*.exe
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Android / Gradle local artifacts
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+*.iml
+
+# Temporary & runtime data
+ZeroBox_Data/
+.buildtools/
+*.log
+*.tmp
+err*.txt
+out*.txt

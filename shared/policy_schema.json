@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZeroBox Unified Cross-Platform Sandbox Policy Schema",
+  "version": "1.0.0",
+  "description": "Shared security policy & toggle schema aligned 1:1 between ZeroBox Windows and ZeroBox Android.",
+  "properties": {
+    "burnAfterReading": {
+      "type": "boolean",
+      "default": false,
+      "label": "阅后即焚 (Burn After Reading)",
+      "description": "Independent toggle. When ON, decrypted vault files and private notes are securely 3-pass shredded immediately after viewing."
+    },
+    "wipeOnExit": {
+      "type": "boolean",
+      "default": true,
+      "label": "退出即清空 (Wipe On Exit)",
+      "description": "Independent toggle. When ON, exiting a sandbox session or closing ZeroBox terminates sandboxed apps and shreds temporary sandbox data, browser profiles, and caches. When OFF, isolated workspace state persists across sessions."
+    },
+    "networkAirGap": {
+      "type": "boolean",
+      "default": false,
+      "label": "物理断网隔离 (Network Air-Gap)",
+      "description": "Independent toggle. Windows: drops AppContainer internetClient SID / disables WSB networking / blocks browser proxy. Android: enables local loopback VpnService firewall inside Work Profile."
+    },
+    "clipboardIsolation": {
+      "type": "boolean",
+      "default": true,
+      "label": "剪贴板与跨区隔离 (Clipboard & Cross-Boundary Isolation)",
+      "description": "Independent toggle. Windows: Win32 Job Object UILIMIT_READ/WRITECLIPBOARD + WSB ClipboardRedirection=Disable. Android: DISALLOW_CROSS_PROFILE_COPY_PASTE."
+    },
+    "antiCapture": {
+      "type": "boolean",
+      "default": true,
+      "label": "防截屏与窗口保护 (Anti-Capture Protection)",
+      "description": "Independent toggle. Windows: SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE). Android: WindowManager.LayoutParams.FLAG_SECURE."
+    },
+    "memoryLimitMB": {
+      "type": "integer",
+      "default": 2048,
+      "minimum": 256,
+      "maximum": 16384,
+      "description": "Maximum memory quota for Windows Job Object / WSB micro-VM."
+    },
+    "maxChildProcesses": {
+      "type": "integer",
+      "default": 64,
+      "minimum": 4,
+      "maximum": 512,
+      "description": "Fork-bomb protection process limit inside Windows Job Object."
+    },
+    "preferredEngine": {
+      "type": "string",
+      "enum": ["AppContainer", "WindowsSandbox", "SandboxiePlus", "WorkProfile"],
+      "default": "AppContainer"
+    }
+  }
+}

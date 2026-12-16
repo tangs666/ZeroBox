@@ -1,0 +1,58 @@
+name: Build ZeroBox Windows EXE & Android Universal APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Build Windows ZeroBox.exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile ZeroBox.exe & Self-Test
+        shell: powershell
+        run: |
+          .\windows\build.ps1
+          .\dist\ZeroBox_SelfTest.exe --self-test
+
+      - name: Upload Windows ZeroBox.exe Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroBox-Windows-v2.1
+          path: dist/ZeroBox.exe
+
+  build-android:
+    name: Build Android ZeroBox Universal APK (Android 5.0 - 16)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build Signed Universal Release APK
+        working-directory: android
+        run: |
+          gradle assembleRelease assembleDebug
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk ../dist/ZeroBox-Android-v2.4.apk
+
+      - name: Upload Standalone ZeroBox-Android-v2.4.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroBox-Android-v2.4-APK
+          path: dist/ZeroBox-Android-v2.4.apk

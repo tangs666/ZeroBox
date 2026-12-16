@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="zerobox_temp" path="zerobox_temp/" />
+    <files-path name="zerobox_staging" path="staging/" />
+</paths>

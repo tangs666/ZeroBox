@@ -1,0 +1,4 @@
+-keep class com.zerobox.sandbox.core.ZeroBoxDeviceAdminReceiver { *; }
+-keep class com.zerobox.sandbox.core.GetProvisioningModeActivity { *; }
+-keep class com.zerobox.sandbox.core.AdminPolicyComplianceActivity { *; }
+-keep class com.zerobox.sandbox.core.ZeroBoxAirGapVpnService { *; }

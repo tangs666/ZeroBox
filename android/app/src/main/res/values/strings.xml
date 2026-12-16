@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ZeroBox 零界沙盒</string>
+    <string name="device_admin_desc">ZeroBox 免 Root 系统级工作资料沙盒管理器：独立用户空间隔离第三方 APK、支持一键冻结、跨区剪贴板拦截与一键销毁。</string>
+</resources>

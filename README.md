@@ -1,8 +1,10 @@
 <div align="center">
 
-# ZeroBox 零界沙盒
+<img src="docs/images/hero-banner.svg" alt="ZeroBox 零界沙盒 Hero Banner" width="100%" />
 
-**跨端系统级真隔离沙盒工作台 · Windows PC + Android（免 Root）**
+<br/>
+
+**简体中文** · [English](README_EN.md)
 
 [![Release](https://img.shields.io/badge/Release-v2.4.0-00E5FF?style=for-the-badge&logo=github)](../../releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-10B981?style=for-the-badge&logo=windows)](../../releases/latest)
@@ -12,10 +14,34 @@
 
 *「在里面随便安装软件、测试未知程序、无痕浏览网页、存放加密隐私——与宿主机完全隔绝，随时一键清空。」*
 
-**简体中文** · [English](README_EN.md)
+[📦 立即下载成品 (Releases)](../../releases/latest) · [🖼 界面展示](#-界面与视觉展示) · [🏗 隔离架构](#-系统级隔离架构) · [🚀 快速上手](#-快速上手) · [📜 迭代日志](CHANGELOG.md)
 
-[快速下载 (Releases)](../../releases) · [核心特性](#-为什么选择-zerobox) · [架构设计](#-系统级隔离架构) · [使用指南](#-快速上手) · [迭代日志](CHANGELOG.md)
+</div>
 
+---
+
+## 🖼 界面与视觉展示
+
+### 💻 Windows 电脑端（v2.1 · 110 KB 单文件零依赖）
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/windows-showcase.jpg" alt="ZeroBox Windows 概念展示" width="100%" />
+      <br/><sub><b>ZeroBox Windows 暗黑安全控制台设计概念</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/windows-real-ui.jpg" alt="ZeroBox Windows v2.1 实机运行截图" width="100%" />
+      <br/><sub><b>Windows 11 实机运行界面（已自由切至 D:\ZeroBox · 514 GB 可用）</b></sub>
+    </td>
+  </tr>
+</table>
+
+### 📱 Android 手机端（v2.4 · 1.0 MB 免 Root · Android 5.0 ～ 16 通用）
+
+<div align="center">
+  <img src="docs/images/android-showcase.svg" alt="ZeroBox Android 双机界面展示" width="100%" />
+  <br/><sub><b>左：沙盒游乐场（独立 User #10 工作资料 + 安装本地 APK + 一键验证真隔离） · 右：6 项独立安全策略开关</b></sub>
 </div>
 
 ---
@@ -37,32 +63,9 @@
 
 ## 🏗 系统级隔离架构
 
-```mermaid
-flowchart TB
-    subgraph Policy["ZeroBox 统一独立策略层 (shared/policy_schema.json)"]
-        P1["阅后即焚\nBurn After Reading"]
-        P2["退出即清空\nWipe On Exit"]
-        P3["物理断网\nNetwork Air-Gap"]
-        P4["严格读写/剪贴板隔离\nStrict Host Isolation"]
-        P5["防截屏保护盾\nAnti-Capture"]
-    end
-
-    subgraph Win["Windows 客户端 (ZeroBox.exe · 110 KB 单文件)"]
-        W1["Sandboxie-Plus 驱动引擎\n虚拟磁盘 D:\\ZeroBox + ClosedFilePath 禁读宿主"]
-        W2["AppContainer + JobObject\n内核 SID 裁剪 + 进程树原子终止"]
-        W3["Windows Sandbox (.wsb)\nHyper-V 一次性微虚拟机"]
-        W4["沙盒隔离浏览器 + AES-256-CBC/HMAC 保险箱 + 3-Pass 粉碎机"]
-    end
-
-    subgraph Droid["Android 客户端 (ZeroBox-Android.apk · 1.0 MB 免 Root)"]
-        A1["Work Profile 工作资料引擎\nLinux User #10+ / SELinux 隔离 + APK 安装/一键冻结"]
-        A2["ZeroBoxAirGapVpnService\n免 Root 本地黑洞 TUN 数据包级断网"]
-        A3["隔离 WebView 浏览器 + AES-256-GCM 保险箱 + 3-Pass 粉碎机"]
-    end
-
-    Policy --> Win
-    Policy --> Droid
-```
+<div align="center">
+  <img src="docs/images/architecture-diagram.svg" alt="ZeroBox 系统级内核隔离架构图" width="100%" />
+</div>
 
 ---
 
@@ -84,8 +87,8 @@ flowchart TB
 
 前往右侧 **[Releases 页面](../../releases/latest)** 直接下载最新成品即可使用，无需本地配置任何开发环境：
 
-### 💻 Windows 电脑端 (`ZeroBox.exe`)
-1. 下载最新 Release 中的 **`ZeroBox.exe`**，直接双击运行（仅 110 KB，免安装、零外部依赖，支持 Windows 10 / 11）。
+### 💻 Windows 电脑端 (`ZeroBox-Windows-v2.1.exe`)
+1. 下载最新 Release 中的 **`ZeroBox-Windows-v2.1.exe`**，直接双击运行（仅 110 KB，免安装、零外部依赖，支持 Windows 10 / 11）。
 2. **自由切换磁盘**：点击顶部 **「切到 D:」** 或 **「自定义文件夹」** 将沙盒存储根目录放到空间充足的磁盘（如 `D:\ZeroBox`，若盘符根目录受 Win11 权限限制，程序会自动弹窗一键 UAC 授权创建）。
 3. **解锁全功能装软件**：点击首页 **「一键安装全功能虚拟化内核 (Sandboxie-Plus)」** 安装 GitHub 开源签名驱动后，即可：
    - 直接将任意 `.exe / .msi` 安装包**拖拽进 ZeroBox 窗口**或点击安装；
@@ -109,49 +112,19 @@ flowchart TB
 
 本仓库内置 [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml)，Fork 或 Push 后 GitHub Actions 会自动编译 Windows EXE 与 Android 通用 APK。
 
-### 本地编译 Windows 端（仅需 Windows 自带 .NET 4.8，零依赖）
 ```powershell
+# Windows 端（仅需 Windows 自带 .NET 4.8，零依赖）
 .\windows\build.ps1
 .\dist\ZeroBox_SelfTest.exe --self-test
-```
 
-### 本地编译 Android 端（一键便携脚本，自动隔离到 `BuildTools` 不污染系统）
-```powershell
+# Android 端（一键便携脚本，自动隔离到 BuildTools 不污染系统）
 .\android\build-apk.ps1
-```
-
----
-
-## 📁 项目结构
-
-```text
-ZeroBox/
-├── .github/workflows/
-│   └── build-release.yml          # GitHub Actions 双端自动编译流水线
-├── shared/
-│   └── policy_schema.json         # 双端 1:1 对齐的独立安全策略模型
-├── windows/                       # Windows 原生 C# WPF + Win32 P/Invoke 工程
-│   ├── build.ps1                  # 零依赖单文件编译脚本
-│   ├── Program.cs                 # 主入口 + 5 项内核端到端自检套件
-│   ├── Models/                    # SandboxPolicy / SandboxSession / InstalledSandboxApp
-│   ├── Core/                      # Win32Native / AppContainer / WSB / Sandboxie / Browser / CryptoVault / Orchestrator
-│   └── UI/                        # UiTheme / MainWindow（暗黑安全视觉 + 独立滑动开关 + 拖放安装）
-├── android/                       # Android 原生 Kotlin + Jetpack Compose 工程 (API 21 ~ 35)
-│   ├── build-apk.ps1              # 一键便携构建 & 签名校验脚本
-│   ├── activate-sandbox-adb.ps1   # 国产 ROM 免 Root ADB 一键激活辅助脚本
-│   └── app/src/main/java/com/zerobox/sandbox/
-│       ├── MainActivity.kt        # startActivityForResult 规范调起 + FLAG_SECURE + 退出钩子
-│       ├── core/                  # DeviceAdminReceiver / GetProvisioningMode / AdminPolicyCompliance / WorkProfile / AirGapVpn / CryptoVault
-│       └── ui/                    # 沙盒游乐场 / 独立策略开关 / 隔离浏览器 / AES-256 加密保险箱
-├── CHANGELOG.md                   # 完整版本迭代日志 (v1.0.0 -> v2.4.0)
-└── LICENSE                        # MIT License
 ```
 
 ---
 
 ## 🙏 开源致谢与参考
 
-ZeroBox 的系统级隔离架构深受以下优秀开源项目的启发与参考：
 - [**sandboxie-plus/Sandboxie**](https://github.com/sandboxie-plus/Sandboxie) — Windows 驱动级沙盒重定向与 `SbieIni` / `Start.exe` 编程接口
 - [**PeterCxy/Shelter**](https://github.com/PeterCxy/Shelter) & **Oasis Feng / Insular** — Android 免 Root Work Profile 隔离与冻结范式
 - [**M66B/NetGuard**](https://github.com/M66B/NetGuard) — Android 免 Root 本地回环 `VpnService` 防火墙设计

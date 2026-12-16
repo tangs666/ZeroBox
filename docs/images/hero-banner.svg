@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0D1426"/>
+      <stop offset="100%" stop-color="#08121E"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="26%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="purpleGlow" cx="84%" cy="22%" r="32%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#7DF9FF"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B192C" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#081322" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E2D4A" stroke-width="0.8" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1280" height="420" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1280" height="420" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="420" rx="20" fill="url(#cyanGlow)"/>
+  <rect width="1280" height="420" rx="20" fill="url(#purpleGlow)"/>
+  <rect x="1.5" y="1.5" width="1277" height="417" rx="19" fill="none" stroke="#1F3256" stroke-width="1.5"/>
+
+  <!-- Decorative corner tech accents -->
+  <path d="M 28 52 L 28 28 L 52 28" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 1228 28 L 1252 28 L 1252 52" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 28 368 L 28 392 L 52 392" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 1228 392 L 1252 392 L 1252 368" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Left: Isometric Frosted Glass Isolation Cube + Glowing Shield Core -->
+  <g transform="translate(260, 210)">
+    <!-- Outer dashed isolation boundary rings -->
+    <ellipse cx="0" cy="116" rx="132" ry="30" fill="#00E5FF" fill-opacity="0.07" stroke="#00E5FF" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 6"/>
+    <ellipse cx="0" cy="116" rx="92" ry="20" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+
+    <!-- Isometric Outer Cube -->
+    <polygon points="0,-112 104,-54 0,4 -104,-54" fill="url(#cubeTop)" stroke="#00E5FF" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="-104,-54 0,4 0,118 -104,60" fill="url(#cubeLeft)" stroke="#00E5FF" stroke-opacity="0.7" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="104,-54 0,4 0,118 104,60" fill="url(#cubeRight)" stroke="#10B981" stroke-opacity="0.8" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Inner Isolated Core Cube -->
+    <polygon points="0,-64 56,-32 0,0 -56,-32" fill="#00E5FF" fill-opacity="0.22" stroke="#7DF9FF" stroke-width="1.2"/>
+    <polygon points="-56,-32 0,0 0,64 -56,32" fill="#0D223A" fill-opacity="0.75" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="1.2"/>
+    <polygon points="56,-32 0,0 0,64 56,32" fill="#091D2E" fill-opacity="0.85" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.2"/>
+
+    <!-- Center Glowing Shield Emblem -->
+    <path d="M 0,-38 L 32,-24 L 32,2 C 32,24 16,40 0,48 C -16,40 -32,24 -32,2 L -32,-24 Z" fill="#071320" stroke="url(#shieldGrad)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M -11,4 L -3,12 L 14,-8" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Orbiting status dots -->
+    <circle cx="-126" cy="-22" r="4" fill="#00E5FF"/>
+    <circle cx="128" cy="-8" r="4" fill="#10B981"/>
+    <circle cx="96" cy="-98" r="3" fill="#8B5CF6"/>
+  </g>
+
+  <!-- Right: Hero Typography & Badges -->
+  <g transform="translate(465, 108)">
+    <!-- Top Pill -->
+    <rect x="0" y="0" width="296" height="30" rx="15" fill="#00E5FF" fill-opacity="0.12" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4.5" fill="#10B981"/>
+    <text x="32" y="20" fill="#7DF9FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">v2.4.0 STABLE · OS-LEVEL ISOLATION</text>
+
+    <!-- Main Brand Name -->
+    <text x="0" y="102" fill="url(#titleGrad)" font-family="Segoe UI, Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="4">ZEROBOX</text>
+    <text x="415" y="100" fill="#E2E8F0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="38" font-weight="700">零界沙盒</text>
+
+    <!-- Tagline -->
+    <text x="2" y="144" fill="#94A3B8" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="20" font-weight="400">Windows PC + Android 免 Root 系统级真隔离沙盒套件</text>
+    <text x="2" y="172" fill="#64748B" font-family="Segoe UI, sans-serif" font-size="14.5" letter-spacing="0.6">AppContainer · Sandboxie-Plus · Work Profile · Local Air-Gap VPN · AES-256 Vault</text>
+
+    <!-- Feature Pills Row -->
+    <g transform="translate(0, 200)">
+      <rect x="0" y="0" width="166" height="36" rx="9" fill="#111C31" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="83" y="23" text-anchor="middle" fill="#00E5FF" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="600">Windows 10 / 11</text>
+
+      <rect x="180" y="0" width="186" height="36" rx="9" fill="#111C31" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="273" y="23" text-anchor="middle" fill="#10B981" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="600">Android 5~16 免 Root</text>
+
+      <rect x="380" y="0" width="154" height="36" rx="9" fill="#111C31" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="457" y="23" text-anchor="middle" fill="#F59E0B" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="600">全策略独立开关</text>
+
+      <rect x="548" y="0" width="158" height="36" rx="9" fill="#111C31" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="627" y="23" text-anchor="middle" fill="#C4B5FD" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="600">AES-256 阅后即焚</text>
+    </g>
+  </g>
+</svg>
